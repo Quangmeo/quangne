@@ -1028,13 +1028,24 @@ setInterval(createSnowflake, 260);
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ messages: history })
             });
-            const result = await response.json();
+            const raw = await response.text();
+            let result;
+            try {
+                result = JSON.parse(raw);
+            } catch (_) {
+                throw new Error("Server chat chưa trả về JSON hợp lệ.");
+            }
             if (!response.ok) throw new Error(result.error || "Không thể kết nối chat.");
+            if (!result || typeof result.reply !== "string" || !result.reply.trim()) {
+                throw new Error("Gemini không trả lời nội dung hợp lệ.");
+            }
             history.push({ role: "assistant", content: result.reply });
             addMessage(result.reply);
         } catch (error) {
             const detail = String(error.message || "");
-            if (detail.includes("400") || detail.toLowerCase().includes("bad request")) {
+            if (detail.includes("503") || detail.toLowerCase().includes("bad gateway") || detail.toLowerCase().includes("unavailable")) {
+                addMessage("Gemini đang quá tải. Chờ một lát rồi hỏi lại nhé 😎", "error");
+            } else if (detail.includes("400") || detail.toLowerCase().includes("bad request")) {
                 addMessage("Tin nhắn này Gemini không chịu xử lý. Viết rõ hơn hoặc đổi sang câu hỏi khác đi 😎", "error");
             } else {
                 addMessage(detail || "Đã xảy ra lỗi.", "error");
