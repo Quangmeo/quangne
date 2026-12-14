@@ -24,25 +24,21 @@
 
         <script src="/sweetalert.min.js"></script>
     <script>
-        document.onkeydown = function(e) {
-  // Vô hiệu hóa phím F12
-  if (e.keyCode === 123) {
-    return false;
-  }
-  // Vô hiệu hóa Ctrl+Shift+I (hoặc Cmd+Opt+I trên Mac)
-  if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
-    return false;
-  }
-  // Vô hiệu hóa Ctrl+Shift+J (hoặc Cmd+Opt+J trên Mac)
-  if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
-    return false;
-  }
-  // Vô hiệu hóa Ctrl+U (xem mã nguồn)
-  if (e.ctrlKey && e.keyCode === 85) {
-    return false;
-    
-  }
-}
+        document.addEventListener("keydown", function(event) {
+            const key = event.key.toLowerCase();
+            const blocked =
+                event.keyCode === 123 ||
+                (event.ctrlKey && ["u", "s", "p", "a"].includes(key)) ||
+                (event.ctrlKey && event.shiftKey && ["i", "j", "c", "k"].includes(key)) ||
+                (event.metaKey && ["u", "s", "p", "a"].includes(key)) ||
+                (event.metaKey && event.altKey && ["i", "j", "c", "k"].includes(key));
+
+            if (blocked) {
+                event.preventDefault();
+                event.stopPropagation();
+                return false;
+            }
+        }, true);
     </script>
     <style>
         
@@ -50,7 +46,9 @@
             -ms-scroll-chaining: none;
             overscroll-behavior: none;
             margin: 0;
-            padding: 0
+            padding: 0;
+            -webkit-user-select: none;
+            user-select: none
         }
 
         .min-h-full {
@@ -201,7 +199,8 @@
         .page-full-wrap {
             width: 680px;
             z-index: 10;
-            padding-bottom: 176px
+            padding-bottom: 176px;
+            box-sizing: border-box
         }
 
         .page-item-wrap {
@@ -405,7 +404,8 @@
 
         @media (max-width: 768px) {
             .page-full-wrap {
-                width: 90%
+                width: 90%;
+                padding-bottom: 120px
             }
 
             .embed-wrap-inside iframe {
@@ -437,11 +437,14 @@
         .display-image {
             border-radius: 50%;
             box-shadow: 0px 6px 14px -6px rgba(24, 39, 75, 0.12), 0px 10px 32px -4px rgba(24, 39, 75, 0.1), inset 0px 0px 2px 1px rgba(24, 39, 75, 0.05);
+            width: 112px;
+            height: 112px
         }
 
         .page-title {
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 20px;
+            font-weight: 750;
+            letter-spacing: -0.25px
         }
 
         .page-bioline {
@@ -466,7 +469,8 @@
         }
 
         .page-item-wrap {
-            margin: 16px 0;
+            margin: 12px 0;
+            box-shadow: 0 10px 24px rgba(31, 56, 74, 0.10)
         }
 
         .page-item {
@@ -716,41 +720,380 @@
 <style>
 .snowflake {
     position: fixed;
-    top: -50px;
+    top: -40px;
     pointer-events: none;
     z-index: 9999;
-    animation: fall linear infinite;
+    color: rgba(255, 255, 255, 0.92);
+    font-family: Arial, sans-serif;
+    line-height: 1;
+    text-shadow: 0 2px 7px rgba(255, 255, 255, 0.42);
+    animation: snowfall linear infinite;
+    will-change: transform;
+    user-select: none;
 }
 
-@keyframes fall {
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
     to {
-        transform: translateY(110vh);
+        transform: translate3d(var(--snow-drift, 50px), 110vh, 0) rotate(360deg);
+    }
+}
+
+.live-clock {
+    position: fixed;
+    right: 24px;
+    top: 24px;
+    z-index: 10002;
+    min-width: 132px;
+    padding: 0;
+    text-align: left;
+    font-family: Arial, sans-serif;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
+    animation: colorchange_txt 12s alternate infinite forwards;
+    -moz-animation: colorchange_txt 12s alternate infinite forwards;
+    -webkit-animation: colorchange_txt 12s alternate infinite forwards;
+}
+
+.live-clock-time {
+    display: block;
+    font-size: 23px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.live-clock-date {
+    display: block;
+    margin-top: 5px;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.site-chat {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    z-index: 10002;
+    font-family: Arial, sans-serif;
+}
+
+.site-chat-toggle {
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.76);
+    box-shadow: 0 10px 28px rgba(31, 56, 74, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #3126d1;
+    cursor: pointer;
+    font-size: 24px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.site-chat-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(31, 56, 74, 0.24);
+}
+
+.site-chat-panel {
+    position: absolute;
+    left: 0;
+    bottom: 68px;
+    width: min(350px, calc(100vw - 44px));
+    height: min(470px, calc(100vh - 120px));
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 18px 46px rgba(31, 56, 74, 0.22);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.site-chat-panel[hidden] {
+    display: none;
+}
+
+.site-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.site-chat-header strong {
+    color: #292b32;
+    font-size: 15px;
+}
+
+.site-chat-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #535761;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.site-chat-messages {
+    height: calc(100% - 118px);
+    overflow-y: auto;
+    padding: 14px;
+    box-sizing: border-box;
+    background: #f7f9fb;
+}
+
+.site-chat-message {
+    width: fit-content;
+    max-width: 84%;
+    margin: 0 0 9px;
+    padding: 9px 11px;
+    border-radius: 13px;
+    background: #fff;
+    color: #363943;
+    font-size: 14px;
+    line-height: 1.42;
+    white-space: pre-wrap;
+    word-break: break-word;
+    box-shadow: 0 1px 4px rgba(31, 56, 74, 0.08);
+}
+
+.site-chat-message.user {
+    margin-left: auto;
+    background: #3126d1;
+    color: #fff;
+}
+
+.site-chat-message.error {
+    background: #fff1f1;
+    color: #9b2c2c;
+}
+
+.site-chat-form {
+    display: flex;
+    gap: 8px;
+    height: 58px;
+    padding: 8px;
+    border-top: 1px solid #edf0f2;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+.site-chat-input {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #dfe3e8;
+    border-radius: 21px;
+    outline: none;
+    font: inherit;
+}
+
+.site-chat-input:focus {
+    border-color: #3126d1;
+}
+
+.site-chat-send {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: #3126d1;
+    color: #fff;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.site-chat-send:disabled {
+    cursor: wait;
+    opacity: 0.55;
+}
+
+@media (max-width: 480px) {
+    .live-clock {
+        right: 12px;
+        top: 12px;
+        min-width: 128px;
+        padding: 0;
+    }
+
+    .live-clock-time {
+        font-size: 23px;
+    }
+
+    .live-clock-date {
+        font-size: 12px;
+    }
+
+    .site-chat {
+        left: 12px;
+        bottom: 12px;
+    }
+
+    .site-chat-panel {
+        width: calc(100vw - 24px);
+        height: min(470px, calc(100vh - 96px));
     }
 }
 </style>
 
 <script>
 function createSnowflake() {
-    const snow = document.createElement("img");
-    snow.src = "/anhroi.img";
+    const snow = document.createElement("span");
     snow.className = "snowflake";
+    snow.textContent = Math.random() > 0.22 ? "❄" : "•";
 
     snow.style.left = Math.random() * window.innerWidth + "px";
-    snow.style.width = (40 + Math.random() * 60) + "px";
-    snow.style.animationDuration = (3 + Math.random() * 5) + "s";
-    snow.style.opacity = Math.random();
+    snow.style.fontSize = (13 + Math.random() * 18) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 5) + "s";
+    snow.style.opacity = (0.42 + Math.random() * 0.42).toFixed(2);
+    snow.style.setProperty("--snow-drift", ((Math.random() - 0.5) * 180) + "px");
 
     document.body.appendChild(snow);
 
     setTimeout(() => {
         snow.remove();
-    }, 8000);
+    }, 9500);
 }
 
-// số lượng bông rơi liên tục
-setInterval(createSnowflake, 200);
+setInterval(createSnowflake, 260);
 </script>
 <body>
+<div class="site-chat" id="site-chat">
+    <section class="site-chat-panel" id="site-chat-panel" hidden>
+        <header class="site-chat-header">
+            <strong>Trợ lý chat</strong>
+            <button class="site-chat-close" id="site-chat-close" type="button" aria-label="Đóng chat">&times;</button>
+        </header>
+        <div class="site-chat-messages" id="site-chat-messages" aria-live="polite">
+            <p class="site-chat-message">Xin chào! Bạn muốn hỏi điều gì?</p>
+        </div>
+        <form class="site-chat-form" id="site-chat-form">
+            <input class="site-chat-input" id="site-chat-input" name="message" maxlength="2000" placeholder="Nhập tin nhắn..." autocomplete="off" required>
+            <button class="site-chat-send" id="site-chat-send" type="submit" aria-label="Gửi">&uarr;</button>
+        </form>
+    </section>
+    <button class="site-chat-toggle" id="site-chat-toggle" type="button" aria-label="Mở chat" aria-expanded="false">&#x1F4AC;</button>
+</div>
+<script>
+(function() {
+    const toggle = document.getElementById("site-chat-toggle");
+    const panel = document.getElementById("site-chat-panel");
+    const closeButton = document.getElementById("site-chat-close");
+    const form = document.getElementById("site-chat-form");
+    const input = document.getElementById("site-chat-input");
+    const sendButton = document.getElementById("site-chat-send");
+    const messages = document.getElementById("site-chat-messages");
+    const history = [];
+    let sending = false;
+
+    function setOpen(open) {
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        if (open) input.focus();
+    }
+
+    function addMessage(text, className) {
+        const message = document.createElement("p");
+        message.className = "site-chat-message" + (className ? " " + className : "");
+        message.textContent = text;
+        messages.appendChild(message);
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function sendMessage(event) {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text || sending) return;
+
+        sending = true;
+        sendButton.disabled = true;
+        input.disabled = true;
+        addMessage(text, "user");
+        history.push({ role: "user", content: text });
+        input.value = "";
+
+        try {
+            const response = await fetch("/api/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ messages: history })
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || "Không thể kết nối chat.");
+            history.push({ role: "assistant", content: result.reply });
+            addMessage(result.reply);
+        } catch (error) {
+            const detail = String(error.message || "");
+            if (detail.includes("400") || detail.toLowerCase().includes("bad request")) {
+                addMessage("Tin nhắn này Gemini không chịu xử lý. Viết rõ hơn hoặc đổi sang câu hỏi khác đi 😎", "error");
+            } else {
+                addMessage(detail || "Đã xảy ra lỗi.", "error");
+            }
+        } finally {
+            sending = false;
+            sendButton.disabled = false;
+            input.disabled = false;
+            input.focus();
+        }
+    }
+
+    toggle.addEventListener("click", function() {
+        setOpen(panel.hidden);
+    });
+    closeButton.addEventListener("click", function() {
+        setOpen(false);
+    });
+    form.addEventListener("submit", sendMessage);
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape" && !panel.hidden) setOpen(false);
+    });
+})();
+</script>
+<div class="live-clock" id="live-clock" aria-label="Thời gian hiện tại">
+    <span class="live-clock-time" id="live-clock-time">00:00:00</span>
+    <span class="live-clock-date" id="live-clock-date">Đang cập nhật...</span>
+</div>
+<script>
+(function() {
+    const timeElement = document.getElementById("live-clock-time");
+    const dateElement = document.getElementById("live-clock-date");
+
+    function updateClock() {
+        const now = new Date();
+        const time = new Intl.DateTimeFormat("vi-VN", {
+            timeZone: "Asia/Ho_Chi_Minh",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+        }).format(now);
+
+        const date = new Intl.DateTimeFormat("vi-VN", {
+            timeZone: "Asia/Ho_Chi_Minh",
+            weekday: "short",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        }).format(now);
+
+        timeElement.textContent = time;
+        dateElement.textContent = date;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+})();
+</script>
 <style>
     .notice-backdrop {
         position: fixed;
@@ -971,8 +1314,17 @@ setInterval(createSnowflake, 200);
 </script>
      <script>
         document.addEventListener('contextmenu', function(e) {
-  e.preventDefault();
-});
+            e.preventDefault();
+        });
+        document.addEventListener("dragstart", function(e) {
+            e.preventDefault();
+        });
+        document.addEventListener("copy", function(e) {
+            e.preventDefault();
+        });
+        document.addEventListener("cut", function(e) {
+            e.preventDefault();
+        });
         </script>
 <div class="min-h-full flex-h-center" id="background_div">
     <div class="page-bg"></div>
