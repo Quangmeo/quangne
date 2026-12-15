@@ -1023,6 +1023,7 @@
                 color: #3126D1;
             }
         }
+
     </style>
     <style>.heart{position:absolute;}.heart{top:calc(50% - 25px);}.heart{left:calc(50% - 25px);}[class~=time] p,[class~=info] [class~=details]{margin-top:0;}[class~=heart]{width:37.5pt;}[class~=heart]{transform-origin:50% 50%;}[class~=heart]{opacity:.8;}[class~=info]:first-child{flex-grow:1;}[class~=heart]{animation:heartBeat 1s ease-in-out infinite;}[class~=time] p,[class~=time] h2{margin-bottom:4px;}[class~=time] h2{font-size:2.8rem;}[class~=time] p{font-size:1.5rem;}[class~=info]:last-child [class~=avatar]{order:2;}[class~=info] [class~=details]{margin-left:1rem;}[class~=info] [class~=details]{margin-right:1rem;}[class~=info]:last-child [class~=details]{text-align:right;}@keyframes heartBeat{0%{transform:scale(.9);}45%{transform:scale(1.1);}70%{transform:scale(.9);}100%{transform:scale(.9);}}@media (max-width: 997px){[class~=box]{width:84%;}[class~=info] p{text-align:center;}[class~=info] p,[class~=title],[class~=heart]{margin-left:0;}[class~=box]{margin-bottom:2rem;}[class~=info]:last-child [class~=avatar]{order:0;}[class~=title],[class~=info] p,[class~=heart]{margin-right:0;}[class~=title]{margin-bottom:1rem;}[class~=info] p{margin-bottom:0;}[class~=title]{margin-top:2rem;}[class~=title]{font-size:13.5pt;}[class~=info],[class~=about]{flex-direction:column;}[class~=about]{padding-left:0;}[class~=about]{padding-bottom:0;}[class~=info] p{margin-top:7.5pt;}[class~=about]{padding-right:0;}[class~=about]{padding-top:0;}[class~=info] p{font-size:.135416667in;}[class~=avatar]{margin-bottom:.5rem;}[class~=heart]{position:relative;}    [class~=heart]{margin-bottom:1.4rem;}[class~=heart]{margin-top:1.4rem;}}</style>
 </head>
@@ -1144,6 +1145,45 @@ updateSnowfall();
     <span class="live-clock-time" id="live-clock-time">00:00:00</span>
     <span class="live-clock-date" id="live-clock-date">Đang cập nhật...</span>
 </div>
+<style>
+.visitor-info {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 10003;
+    width: min(290px, calc(100vw - 48px));
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 14px;
+    background: rgba(20, 20, 30, .72);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+}
+.visitor-info strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+.visitor-info span {
+    color: #eee;
+}
+@media (max-width: 480px) {
+    .visitor-info {
+        left: 12px;
+        bottom: 12px;
+        width: calc(100vw - 24px);
+    }
+}
+</style>
+<aside class="visitor-info" id="visitor-info" aria-live="polite">
+    <strong>Địa chỉ IP</strong>
+    <span id="visitor-ip">Đang tải...</span>
+</aside>
 <script>
 (function() {
     const timeElement = document.getElementById("live-clock-time");
@@ -1174,6 +1214,27 @@ updateSnowfall();
 
     updateClock();
     setInterval(updateClock, 1000);
+})();
+</script>
+<script>
+(function() {
+    const ipElement = document.getElementById("visitor-ip");
+
+    async function loadPublicIp() {
+        try {
+            const response = await fetch("https://ipapi.co/json/", {
+                headers: { "Accept": "application/json" }
+            });
+            if (!response.ok) throw new Error("Không thể lấy thông tin mạng");
+
+            const data = await response.json();
+            ipElement.textContent = data.ip || "Không xác định";
+        } catch (error) {
+            ipElement.textContent = "Không thể tải";
+        }
+    }
+
+    loadPublicIp();
 })();
 </script>
 <style>
