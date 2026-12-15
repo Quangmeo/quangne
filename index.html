@@ -125,6 +125,8 @@
             height: 100vh;
             width: 100vw;
             transform: translate3d(var(--parallax-bg-x, 0px), var(--parallax-bg-y, 0px), 0) scale(1.06);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
         }
 
         .page-bg::after {
@@ -143,6 +145,8 @@
             z-index: 1;
             pointer-events: none;
             transform: translate3d(var(--parallax-bg-x, 0px), var(--parallax-bg-y, 0px), 0);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
         }
 
         .flower-defs {
@@ -499,7 +503,9 @@
             padding-bottom: 176px;
             box-sizing: border-box;
             transform: translate3d(var(--parallax-content-x, 0px), var(--parallax-content-y, 0px), 0);
-            transition: transform 120ms ease-out;
+            transition: none;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
         }
 
         @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -1688,31 +1694,42 @@ updateSnowfall();
 
     let pointerX = 0;
     let pointerY = 0;
+    let currentX = 0;
+    let currentY = 0;
     let frame = 0;
+    let lastTime = 0;
 
-    function renderParallax() {
-        frame = 0;
-        root.style.setProperty("--parallax-bg-x", (-pointerX * 16) + "px");
-        root.style.setProperty("--parallax-bg-y", (-pointerY * 16) + "px");
-        root.style.setProperty("--parallax-content-x", (pointerX * 8) + "px");
-        root.style.setProperty("--parallax-content-y", (pointerY * 8) + "px");
-    }
+    function renderParallax(time) {
+        const elapsed = lastTime ? Math.min((time - lastTime) / 16.667, 2) : 1;
+        lastTime = time;
+        const smoothing = 1 - Math.pow(0.82, elapsed);
 
-    function scheduleRender() {
-        if (!frame) frame = window.requestAnimationFrame(renderParallax);
+        currentX += (pointerX - currentX) * smoothing;
+        currentY += (pointerY - currentY) * smoothing;
+
+        root.style.setProperty("--parallax-bg-x", (-currentX * 16) + "px");
+        root.style.setProperty("--parallax-bg-y", (-currentY * 16) + "px");
+        root.style.setProperty("--parallax-content-x", (currentX * 8) + "px");
+        root.style.setProperty("--parallax-content-y", (currentY * 8) + "px");
+
+        const isMoving = Math.abs(pointerX - currentX) > 0.001 ||
+                         Math.abs(pointerY - currentY) > 0.001;
+        frame = isMoving ? window.requestAnimationFrame(renderParallax) : 0;
     }
 
     function resetParallax() {
         pointerX = 0;
         pointerY = 0;
-        scheduleRender();
+        lastTime = 0;
+        if (!frame) frame = window.requestAnimationFrame(renderParallax);
     }
 
     window.addEventListener("pointermove", function(event) {
         if (event.pointerType === "touch") return;
         pointerX = event.clientX / window.innerWidth - 0.5;
         pointerY = event.clientY / window.innerHeight - 0.5;
-        scheduleRender();
+        lastTime = 0;
+        if (!frame) frame = window.requestAnimationFrame(renderParallax);
     }, { passive: true });
 
     document.addEventListener("pointerleave", resetParallax);
