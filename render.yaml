@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: quang06-chat
+    runtime: node
+    buildCommand: ""
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://quang06.id.vn
