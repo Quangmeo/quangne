@@ -1,11 +1,12 @@
 <!--ĐỊT MẸ MÀY,MÒ LÀM ĐÉO GÌ?-->
 <!doctype html>
-<html lang="en" onclick="isclick = true">
+<html lang="vi" translate="no" class="notranslate" onclick="isclick = true">
 <head>
     <script>
         var isclick = false;
     </script>
     <meta charset="utf-8">
+    <meta name="google" content="notranslate">
     <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport'>
     <link href="1user.png" rel="shortcut icon" type="image/x-icon">
     <meta content="1user.png" property="og:image">
@@ -123,14 +124,18 @@
             inset: 0;
             z-index: -1;
             height: 100vh;
-            width: 100vw
+            width: 100vw;
+            transform: translate3d(var(--parallax-bg-x, 0px), var(--parallax-bg-y, 0px), 0) scale(1.06);
+            will-change: transform;
         }
 
         .background-overlay {
             position: fixed;
             width: 100%;
             height: 100%;
-            z-index: 0
+            z-index: 0;
+            transform: translate3d(var(--parallax-bg-x, 0px), var(--parallax-bg-y, 0px), 0);
+            will-change: transform;
         }
 
         .page-overlay {
@@ -200,7 +205,10 @@
             width: 680px;
             z-index: 10;
             padding-bottom: 176px;
-            box-sizing: border-box
+            box-sizing: border-box;
+            transform: translate3d(var(--parallax-content-x, 0px), var(--parallax-content-y, 0px), 0);
+            transition: transform 120ms ease-out;
+            will-change: transform;
         }
 
         .page-item-wrap {
@@ -772,152 +780,6 @@
     font-weight: 600;
 }
 
-.site-chat {
-    position: fixed;
-    left: 22px;
-    bottom: 22px;
-    z-index: 10002;
-    font-family: Arial, sans-serif;
-}
-
-.site-chat-toggle {
-    width: 58px;
-    height: 58px;
-    border: 1px solid rgba(255, 255, 255, 0.78);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.76);
-    box-shadow: 0 10px 28px rgba(31, 56, 74, 0.18);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: #3126d1;
-    cursor: pointer;
-    font-size: 24px;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.site-chat-toggle:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 32px rgba(31, 56, 74, 0.24);
-}
-
-.site-chat-panel {
-    position: absolute;
-    left: 0;
-    bottom: 68px;
-    width: min(350px, calc(100vw - 44px));
-    height: min(470px, calc(100vh - 120px));
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.78);
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 18px 46px rgba(31, 56, 74, 0.22);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-}
-
-.site-chat-panel[hidden] {
-    display: none;
-}
-
-.site-chat-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 16px;
-    border-bottom: 1px solid #edf0f2;
-}
-
-.site-chat-header strong {
-    color: #292b32;
-    font-size: 15px;
-}
-
-.site-chat-close {
-    width: 32px;
-    height: 32px;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: #535761;
-    cursor: pointer;
-    font-size: 20px;
-}
-
-.site-chat-messages {
-    height: calc(100% - 118px);
-    overflow-y: auto;
-    padding: 14px;
-    box-sizing: border-box;
-    background: #f7f9fb;
-}
-
-.site-chat-message {
-    width: fit-content;
-    max-width: 84%;
-    margin: 0 0 9px;
-    padding: 9px 11px;
-    border-radius: 13px;
-    background: #fff;
-    color: #363943;
-    font-size: 14px;
-    line-height: 1.42;
-    white-space: pre-wrap;
-    word-break: break-word;
-    box-shadow: 0 1px 4px rgba(31, 56, 74, 0.08);
-}
-
-.site-chat-message.user {
-    margin-left: auto;
-    background: #3126d1;
-    color: #fff;
-}
-
-.site-chat-message.error {
-    background: #fff1f1;
-    color: #9b2c2c;
-}
-
-.site-chat-form {
-    display: flex;
-    gap: 8px;
-    height: 58px;
-    padding: 8px;
-    border-top: 1px solid #edf0f2;
-    box-sizing: border-box;
-    background: #fff;
-}
-
-.site-chat-input {
-    flex: 1;
-    min-width: 0;
-    height: 42px;
-    padding: 0 12px;
-    border: 1px solid #dfe3e8;
-    border-radius: 21px;
-    outline: none;
-    font: inherit;
-}
-
-.site-chat-input:focus {
-    border-color: #3126d1;
-}
-
-.site-chat-send {
-    width: 42px;
-    height: 42px;
-    border: 0;
-    border-radius: 50%;
-    background: #3126d1;
-    color: #fff;
-    cursor: pointer;
-    font-size: 18px;
-}
-
-.site-chat-send:disabled {
-    cursor: wait;
-    opacity: 0.55;
-}
-
 @media (max-width: 480px) {
     .live-clock {
         right: 12px;
@@ -934,15 +796,6 @@
         font-size: 12px;
     }
 
-    .site-chat {
-        left: 12px;
-        bottom: 12px;
-    }
-
-    .site-chat-panel {
-        width: calc(100vw - 24px);
-        height: min(470px, calc(100vh - 96px));
-    }
 }
 </style>
 
@@ -968,108 +821,6 @@ function createSnowflake() {
 setInterval(createSnowflake, 260);
 </script>
 <body>
-<div class="site-chat" id="site-chat">
-    <section class="site-chat-panel" id="site-chat-panel" hidden>
-        <header class="site-chat-header">
-            <strong>Trợ lý chat</strong>
-            <button class="site-chat-close" id="site-chat-close" type="button" aria-label="Đóng chat">&times;</button>
-        </header>
-        <div class="site-chat-messages" id="site-chat-messages" aria-live="polite">
-            <p class="site-chat-message">Xin chào! Bạn muốn hỏi điều gì?</p>
-        </div>
-        <form class="site-chat-form" id="site-chat-form">
-            <input class="site-chat-input" id="site-chat-input" name="message" maxlength="2000" placeholder="Nhập tin nhắn..." autocomplete="off" required>
-            <button class="site-chat-send" id="site-chat-send" type="submit" aria-label="Gửi">&uarr;</button>
-        </form>
-    </section>
-    <button class="site-chat-toggle" id="site-chat-toggle" type="button" aria-label="Mở chat" aria-expanded="false">&#x1F4AC;</button>
-</div>
-<script>
-(function() {
-    const toggle = document.getElementById("site-chat-toggle");
-    const panel = document.getElementById("site-chat-panel");
-    const closeButton = document.getElementById("site-chat-close");
-    const form = document.getElementById("site-chat-form");
-    const input = document.getElementById("site-chat-input");
-    const sendButton = document.getElementById("site-chat-send");
-    const messages = document.getElementById("site-chat-messages");
-    const history = [];
-    let sending = false;
-
-    function setOpen(open) {
-        panel.hidden = !open;
-        toggle.setAttribute("aria-expanded", String(open));
-        if (open) input.focus();
-    }
-
-    function addMessage(text, className) {
-        const message = document.createElement("p");
-        message.className = "site-chat-message" + (className ? " " + className : "");
-        message.textContent = text;
-        messages.appendChild(message);
-        messages.scrollTop = messages.scrollHeight;
-    }
-
-    async function sendMessage(event) {
-        event.preventDefault();
-        const text = input.value.trim();
-        if (!text || sending) return;
-
-        sending = true;
-        sendButton.disabled = true;
-        input.disabled = true;
-        addMessage(text, "user");
-        history.push({ role: "user", content: text });
-        input.value = "";
-
-        try {
-            const response = await fetch("/api/chat", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ messages: history })
-            });
-            const raw = await response.text();
-            let result;
-            try {
-                result = JSON.parse(raw);
-            } catch (_) {
-                throw new Error("Server chat chưa trả về JSON hợp lệ.");
-            }
-            if (!response.ok) throw new Error(result.error || "Không thể kết nối chat.");
-            if (!result || typeof result.reply !== "string" || !result.reply.trim()) {
-                throw new Error("Gemini không trả lời nội dung hợp lệ.");
-            }
-            history.push({ role: "assistant", content: result.reply });
-            addMessage(result.reply);
-        } catch (error) {
-            const detail = String(error.message || "");
-            if (detail.includes("503") || detail.toLowerCase().includes("bad gateway") || detail.toLowerCase().includes("unavailable")) {
-                addMessage("Gemini đang quá tải. Chờ một lát rồi hỏi lại nhé 😎", "error");
-            } else if (detail.includes("400") || detail.toLowerCase().includes("bad request")) {
-                addMessage("Tin nhắn này Gemini không chịu xử lý. Viết rõ hơn hoặc đổi sang câu hỏi khác đi 😎", "error");
-            } else {
-                addMessage(detail || "Đã xảy ra lỗi.", "error");
-            }
-        } finally {
-            sending = false;
-            sendButton.disabled = false;
-            input.disabled = false;
-            input.focus();
-        }
-    }
-
-    toggle.addEventListener("click", function() {
-        setOpen(panel.hidden);
-    });
-    closeButton.addEventListener("click", function() {
-        setOpen(false);
-    });
-    form.addEventListener("submit", sendMessage);
-    document.addEventListener("keydown", function(event) {
-        if (event.key === "Escape" && !panel.hidden) setOpen(false);
-    });
-})();
-</script>
 <div class="live-clock" id="live-clock" aria-label="Thời gian hiện tại">
     <span class="live-clock-time" id="live-clock-time">00:00:00</span>
     <span class="live-clock-date" id="live-clock-date">Đang cập nhật...</span>
@@ -1436,5 +1187,45 @@ setInterval(createSnowflake, 260);
 <script src="/home.js"></script>
 <style type="text/css">@font-face {font-family:DM Sans;font-style:normal;font-weight:400;src:url(/cf-fonts/v/dm-sans/5.0.18/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:400;src:url(/cf-fonts/v/dm-sans/5.0.18/latin-ext/wght/normal.woff2);unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:500;src:url(/cf-fonts/v/dm-sans/5.0.18/latin-ext/wght/normal.woff2);unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:500;src:url(/cf-fonts/v/dm-sans/5.0.18/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:600;src:url(/cf-fonts/v/dm-sans/5.0.18/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:600;src:url(/cf-fonts/v/dm-sans/5.0.18/latin-ext/wght/normal.woff2);unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:700;src:url(/cf-fonts/v/dm-sans/5.0.18/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:700;src:url(/cf-fonts/v/dm-sans/5.0.18/latin-ext/wght/normal.woff2);unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}
 </style>
+<script>
+(function() {
+    const root = document.documentElement;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+    if (prefersReducedMotion || !hasFinePointer) return;
+
+    let pointerX = 0;
+    let pointerY = 0;
+    let frame = 0;
+
+    function renderParallax() {
+        frame = 0;
+        root.style.setProperty("--parallax-bg-x", (-pointerX * 16) + "px");
+        root.style.setProperty("--parallax-bg-y", (-pointerY * 16) + "px");
+        root.style.setProperty("--parallax-content-x", (pointerX * 8) + "px");
+        root.style.setProperty("--parallax-content-y", (pointerY * 8) + "px");
+    }
+
+    function scheduleRender() {
+        if (!frame) frame = window.requestAnimationFrame(renderParallax);
+    }
+
+    function resetParallax() {
+        pointerX = 0;
+        pointerY = 0;
+        scheduleRender();
+    }
+
+    window.addEventListener("pointermove", function(event) {
+        if (event.pointerType === "touch") return;
+        pointerX = event.clientX / window.innerWidth - 0.5;
+        pointerY = event.clientY / window.innerHeight - 0.5;
+        scheduleRender();
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", resetParallax);
+    window.addEventListener("blur", resetParallax);
+})();
+</script>
 </body>
 </html>
