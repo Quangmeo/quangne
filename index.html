@@ -23,7 +23,6 @@
     <title>Contact me - Quang06.id.vn
     </title>
 
-        <script src="/sweetalert.min.js"></script>
     <script>
         document.addEventListener("keydown", function(event) {
             const key = event.key.toLowerCase();
@@ -126,7 +125,301 @@
             height: 100vh;
             width: 100vw;
             transform: translate3d(var(--parallax-bg-x, 0px), var(--parallax-bg-y, 0px), 0) scale(1.06);
-            will-change: transform;
+        }
+
+        .page-bg::after {
+            position: absolute;
+            inset: -4%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 420'%3E%3Cg fill='%23fff' opacity='.42'%3E%3Cg transform='translate(70 75)'%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(60)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(120)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(180)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(240)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(300)'/%3E%3Ccircle r='8'/%3E%3C/g%3E%3Cg transform='translate(345 110) scale(.72)'%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(60)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(120)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(180)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(240)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(300)'/%3E%3Ccircle r='8'/%3E%3C/g%3E%3Cg transform='translate(215 325) scale(1.18)'%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(60)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(120)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(180)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(240)'/%3E%3Cellipse cx='0' cy='-25' rx='11' ry='23' transform='rotate(300)'/%3E%3Ccircle r='8'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23fff' opacity='.28'%3E%3Ccircle cx='170' cy='45' r='7'/%3E%3Ccircle cx='260' cy='180' r='9'/%3E%3Ccircle cx='50' cy='255' r='6'/%3E%3Ccircle cx='390' cy='265' r='8'/%3E%3Ccircle cx='105' cy='375' r='7'/%3E%3Ccircle cx='450' cy='35' r='5'/%3E%3Ccircle cx='300' cy='385' r='6'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 480px 420px;
+            content: "";
+            opacity: .18;
+            pointer-events: none;
+        }
+
+        .flower-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            transform: translate3d(var(--parallax-bg-x, 0px), var(--parallax-bg-y, 0px), 0);
+        }
+
+        .flower-defs {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .flower-orbit {
+            position: absolute;
+            width: var(--flower-size);
+            height: var(--flower-size);
+        }
+
+        .flower-track--outer {
+            --start-x: 5vw;
+            --start-y: 6vh;
+            --path-width: 90vw;
+            --path-height: 88vh;
+        }
+
+        .flower-track--inner {
+            --start-x: 12vw;
+            --start-y: 8vh;
+            --path-width: 76vw;
+            --path-height: 84vh;
+        }
+
+        .flower {
+            display: block;
+            width: 100%;
+            height: 100%;
+            opacity: .4;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .flower-orbit--1 {
+            top: 16%;
+            left: 5%;
+            --flower-size: 78px;
+            --spin-duration: 58s;
+            --path-delay: 0s;
+        }
+
+        .flower-orbit--2 {
+            top: 34%;
+            left: 26%;
+            --flower-size: 62px;
+            --spin-duration: 72s;
+            --path-delay: -5.5s;
+        }
+
+        .flower-orbit--3 {
+            top: 12%;
+            left: 72%;
+            --flower-size: 58px;
+            --spin-duration: 64s;
+            --path-delay: -11s;
+        }
+
+        .flower-orbit--4 {
+            top: 29%;
+            left: 89%;
+            --flower-size: 84px;
+            --spin-duration: 80s;
+            --path-delay: -16.5s;
+        }
+
+        .flower-orbit--5 {
+            top: 60%;
+            left: 8%;
+            --flower-size: 92px;
+            --spin-duration: 68s;
+            --path-delay: -22s;
+        }
+
+        .flower-orbit--6 {
+            top: 68%;
+            left: 77%;
+            --flower-size: 70px;
+            --spin-duration: 54s;
+            --path-delay: -27.5s;
+        }
+
+        .flower-orbit--7 {
+            top: 87%;
+            left: 48%;
+            --flower-size: 76px;
+            --spin-duration: 76s;
+            --path-delay: -33s;
+        }
+
+        .flower-orbit--8 {
+            top: 82%;
+            left: 94%;
+            --flower-size: 58px;
+            --spin-duration: 62s;
+            --path-delay: -38.5s;
+        }
+
+        .flower-orbit--9 {
+            top: 8%;
+            left: 31%;
+            --flower-size: 68px;
+            --spin-duration: 66s;
+            --path-delay: -3s;
+        }
+
+        .flower-orbit--10 {
+            top: 12%;
+            left: 84%;
+            --flower-size: 76px;
+            --spin-duration: 74s;
+            --path-delay: -9s;
+        }
+
+        .flower-orbit--11 {
+            top: 39%;
+            left: 91%;
+            --flower-size: 64px;
+            --spin-duration: 60s;
+            --path-delay: -15s;
+        }
+
+        .flower-orbit--12 {
+            top: 48%;
+            left: 67%;
+            --flower-size: 82px;
+            --spin-duration: 78s;
+            --path-delay: -21s;
+        }
+
+        .flower-orbit--13 {
+            top: 76%;
+            left: 74%;
+            --flower-size: 72px;
+            --spin-duration: 56s;
+            --path-delay: -27s;
+        }
+
+        .flower-orbit--14 {
+            top: 83%;
+            left: 21%;
+            --flower-size: 88px;
+            --spin-duration: 70s;
+            --path-delay: -33s;
+        }
+
+        .flower-orbit--15 {
+            top: 55%;
+            left: 5%;
+            --flower-size: 60px;
+            --spin-duration: 82s;
+            --path-delay: -39s;
+        }
+
+        .flower-orbit--16 {
+            top: 25%;
+            left: 47%;
+            --flower-size: 74px;
+            --spin-duration: 64s;
+            --path-delay: -45s;
+        }
+
+        .flower-orbit--17 {
+            top: 10%;
+            left: 50%;
+            --flower-size: 72px;
+            --spin-duration: 60s;
+            --path-delay: -44s;
+        }
+
+        .flower-orbit--18 {
+            top: 40%;
+            left: 50%;
+            --flower-size: 58px;
+            --spin-duration: 68s;
+            --path-delay: -49.5s;
+        }
+
+        .flower-orbit--19 {
+            top: 20%;
+            left: 82%;
+            --flower-size: 78px;
+            --spin-duration: 72s;
+            --path-delay: -55s;
+        }
+
+        .flower-orbit--20 {
+            top: 67%;
+            left: 44%;
+            --flower-size: 68px;
+            --spin-duration: 58s;
+            --path-delay: -60.5s;
+        }
+
+        .flower-orbit--21 {
+            top: 50%;
+            left: 5%;
+            --flower-size: 64px;
+            --spin-duration: 80s;
+            --path-delay: -66s;
+        }
+
+        .flower-orbit--22 {
+            top: 20%;
+            left: 25%;
+            --flower-size: 54px;
+            --spin-duration: 56s;
+            --path-delay: -51s;
+        }
+
+        .flower-orbit--23 {
+            top: 35%;
+            left: 74%;
+            --flower-size: 74px;
+            --spin-duration: 78s;
+            --path-delay: -57s;
+        }
+
+        .flower-orbit--24 {
+            top: 70%;
+            left: 32%;
+            --flower-size: 62px;
+            --spin-duration: 64s;
+            --path-delay: -63s;
+        }
+
+        .flower-orbit--25 {
+            top: 56%;
+            left: 52%;
+            --flower-size: 80px;
+            --spin-duration: 70s;
+            --path-delay: -69s;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .flower-orbit {
+                top: var(--start-y, 6vh);
+                left: var(--start-x, 5vw);
+                animation: flower-path-full 72s linear infinite;
+                animation-delay: var(--path-delay, 0s);
+            }
+
+            .flower {
+                animation: flower-spin var(--spin-duration, 64s) linear infinite;
+            }
+
+            .flower-orbit:nth-child(even) .flower {
+                animation-direction: reverse;
+            }
+        }
+
+        @keyframes flower-path-full {
+            0%, 72%, 100% {
+                transform: translate3d(0, 0, 0);
+            }
+            18% {
+                transform: translate3d(calc(var(--path-width, 90vw) - var(--flower-size)), 0, 0);
+            }
+            36% {
+                transform: translate3d(calc(var(--path-width, 90vw) - var(--flower-size)), calc(var(--path-height, 88vh) - var(--flower-size)), 0);
+            }
+            54% {
+                transform: translate3d(0, calc(var(--path-height, 88vh) - var(--flower-size)), 0);
+            }
+            86% {
+                transform: translate3d(calc(var(--path-width, 90vw) - var(--flower-size)), calc(var(--path-height, 88vh) - var(--flower-size)), 0);
+            }
+        }
+
+        @keyframes flower-spin {
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         .background-overlay {
@@ -135,7 +428,6 @@
             height: 100%;
             z-index: 0;
             transform: translate3d(var(--parallax-bg-x, 0px), var(--parallax-bg-y, 0px), 0);
-            will-change: transform;
         }
 
         .page-overlay {
@@ -208,7 +500,14 @@
             box-sizing: border-box;
             transform: translate3d(var(--parallax-content-x, 0px), var(--parallax-content-y, 0px), 0);
             transition: transform 120ms ease-out;
-            will-change: transform;
+        }
+
+        @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+            .page-bg,
+            .background-overlay,
+            .page-full-wrap {
+                will-change: transform;
+            }
         }
 
         .page-item-wrap {
@@ -446,7 +745,10 @@
             border-radius: 50%;
             box-shadow: 0px 6px 14px -6px rgba(24, 39, 75, 0.12), 0px 10px 32px -4px rgba(24, 39, 75, 0.1), inset 0px 0px 2px 1px rgba(24, 39, 75, 0.05);
             width: 112px;
-            height: 112px
+            height: 112px;
+            position: relative;
+            z-index: 1;
+            background-color: #fff;
         }
 
         .page-title {
@@ -724,7 +1026,6 @@
     </style>
     <style>.heart{position:absolute;}.heart{top:calc(50% - 25px);}.heart{left:calc(50% - 25px);}[class~=time] p,[class~=info] [class~=details]{margin-top:0;}[class~=heart]{width:37.5pt;}[class~=heart]{transform-origin:50% 50%;}[class~=heart]{opacity:.8;}[class~=info]:first-child{flex-grow:1;}[class~=heart]{animation:heartBeat 1s ease-in-out infinite;}[class~=time] p,[class~=time] h2{margin-bottom:4px;}[class~=time] h2{font-size:2.8rem;}[class~=time] p{font-size:1.5rem;}[class~=info]:last-child [class~=avatar]{order:2;}[class~=info] [class~=details]{margin-left:1rem;}[class~=info] [class~=details]{margin-right:1rem;}[class~=info]:last-child [class~=details]{text-align:right;}@keyframes heartBeat{0%{transform:scale(.9);}45%{transform:scale(1.1);}70%{transform:scale(.9);}100%{transform:scale(.9);}}@media (max-width: 997px){[class~=box]{width:84%;}[class~=info] p{text-align:center;}[class~=info] p,[class~=title],[class~=heart]{margin-left:0;}[class~=box]{margin-bottom:2rem;}[class~=info]:last-child [class~=avatar]{order:0;}[class~=title],[class~=info] p,[class~=heart]{margin-right:0;}[class~=title]{margin-bottom:1rem;}[class~=info] p{margin-bottom:0;}[class~=title]{margin-top:2rem;}[class~=title]{font-size:13.5pt;}[class~=info],[class~=about]{flex-direction:column;}[class~=about]{padding-left:0;}[class~=about]{padding-bottom:0;}[class~=info] p{margin-top:7.5pt;}[class~=about]{padding-right:0;}[class~=about]{padding-top:0;}[class~=info] p{font-size:.135416667in;}[class~=avatar]{margin-bottom:.5rem;}[class~=heart]{position:relative;}    [class~=heart]{margin-bottom:1.4rem;}[class~=heart]{margin-top:1.4rem;}}</style>
 </head>
-<script src="/home.js"></script>
 <style>
 .snowflake {
     position: fixed;
@@ -736,7 +1037,6 @@
     line-height: 1;
     text-shadow: 0 2px 7px rgba(255, 255, 255, 0.42);
     animation: snowfall linear infinite;
-    will-change: transform;
     user-select: none;
 }
 
@@ -807,7 +1107,8 @@ function createSnowflake() {
 
     snow.style.left = Math.random() * window.innerWidth + "px";
     snow.style.fontSize = (13 + Math.random() * 18) + "px";
-    snow.style.animationDuration = (5 + Math.random() * 5) + "s";
+    const duration = 5 + Math.random() * 5;
+    snow.style.animationDuration = duration + "s";
     snow.style.opacity = (0.42 + Math.random() * 0.42).toFixed(2);
     snow.style.setProperty("--snow-drift", ((Math.random() - 0.5) * 180) + "px");
 
@@ -815,10 +1116,28 @@ function createSnowflake() {
 
     setTimeout(() => {
         snow.remove();
-    }, 9500);
+    }, duration * 1000);
 }
 
-setInterval(createSnowflake, 260);
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let snowInterval = null;
+
+function updateSnowfall() {
+    if (prefersReducedMotion || document.hidden) {
+        if (snowInterval !== null) {
+            window.clearInterval(snowInterval);
+            snowInterval = null;
+        }
+        return;
+    }
+
+    if (snowInterval === null) {
+        snowInterval = window.setInterval(createSnowflake, 700);
+    }
+}
+
+document.addEventListener("visibilitychange", updateSnowfall);
+updateSnowfall();
 </script>
 <body>
 <div class="live-clock" id="live-clock" aria-label="Thời gian hiện tại">
@@ -829,24 +1148,25 @@ setInterval(createSnowflake, 260);
 (function() {
     const timeElement = document.getElementById("live-clock-time");
     const dateElement = document.getElementById("live-clock-date");
+    const timeFormatter = new Intl.DateTimeFormat("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    });
+    const dateFormatter = new Intl.DateTimeFormat("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        weekday: "short",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    });
 
     function updateClock() {
         const now = new Date();
-        const time = new Intl.DateTimeFormat("vi-VN", {
-            timeZone: "Asia/Ho_Chi_Minh",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false
-        }).format(now);
-
-        const date = new Intl.DateTimeFormat("vi-VN", {
-            timeZone: "Asia/Ho_Chi_Minh",
-            weekday: "short",
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric"
-        }).format(now);
+        const time = timeFormatter.format(now);
+        const date = dateFormatter.format(now);
 
         timeElement.textContent = time;
         dateElement.textContent = date;
@@ -1090,6 +1410,45 @@ setInterval(createSnowflake, 260);
         </script>
 <div class="min-h-full flex-h-center" id="background_div">
     <div class="page-bg"></div>
+    <svg class="flower-defs" aria-hidden="true" focusable="false">
+        <defs>
+            <g id="flower-shape">
+                <ellipse cx="50" cy="24" rx="10" ry="21" fill="#fff" fill-opacity=".72"/>
+                <ellipse cx="50" cy="24" rx="10" ry="21" fill="#fff" fill-opacity=".72" transform="rotate(72 50 50)"/>
+                <ellipse cx="50" cy="24" rx="10" ry="21" fill="#fff" fill-opacity=".72" transform="rotate(144 50 50)"/>
+                <ellipse cx="50" cy="24" rx="10" ry="21" fill="#fff" fill-opacity=".72" transform="rotate(216 50 50)"/>
+                <ellipse cx="50" cy="24" rx="8" ry="18" fill="#fff" fill-opacity=".45" transform="rotate(288 50 50)"/>
+                <circle cx="50" cy="50" r="8" fill="#fff" fill-opacity=".9"/>
+            </g>
+        </defs>
+    </svg>
+    <div class="flower-layer" aria-hidden="true">
+        <div class="flower-orbit flower-orbit--1 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--2 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--3 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--4 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--5 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--6 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--7 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--8 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--9 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--10 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--11 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--12 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--13 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--14 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--15 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--16 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--17 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--18 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--19 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--20 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--21 flower-track--outer"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--22 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--23 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--24 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+        <div class="flower-orbit flower-orbit--25 flower-track--inner"><svg class="flower" viewBox="0 0 100 100" focusable="false"><use href="#flower-shape"/></svg></div>
+    </div>
     <canvas class="background-overlay" id="bg-canvas"></canvas>
 
 
@@ -1184,7 +1543,6 @@ setInterval(createSnowflake, 260);
 </div>
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
 
-<script src="/home.js"></script>
 <style type="text/css">@font-face {font-family:DM Sans;font-style:normal;font-weight:400;src:url(/cf-fonts/v/dm-sans/5.0.18/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:400;src:url(/cf-fonts/v/dm-sans/5.0.18/latin-ext/wght/normal.woff2);unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:500;src:url(/cf-fonts/v/dm-sans/5.0.18/latin-ext/wght/normal.woff2);unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:500;src:url(/cf-fonts/v/dm-sans/5.0.18/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:600;src:url(/cf-fonts/v/dm-sans/5.0.18/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:600;src:url(/cf-fonts/v/dm-sans/5.0.18/latin-ext/wght/normal.woff2);unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:700;src:url(/cf-fonts/v/dm-sans/5.0.18/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:DM Sans;font-style:normal;font-weight:700;src:url(/cf-fonts/v/dm-sans/5.0.18/latin-ext/wght/normal.woff2);unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}
 </style>
 <script>
