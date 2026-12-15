@@ -1151,18 +1151,17 @@ updateSnowfall();
     left: 24px;
     bottom: 24px;
     z-index: 10003;
-    width: min(290px, calc(100vw - 48px));
+    width: auto;
     box-sizing: border-box;
-    padding: 12px 14px;
-    border: 1px solid rgba(255, 255, 255, .45);
-    border-radius: 14px;
-    background: rgba(20, 20, 30, .72);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     color: #fff;
     font-family: Arial, sans-serif;
     font-size: 13px;
     line-height: 1.45;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .85);
 }
 .visitor-info strong {
     display: block;
@@ -1172,17 +1171,29 @@ updateSnowfall();
 .visitor-info span {
     color: #eee;
 }
+.visitor-info a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
 @media (max-width: 480px) {
     .visitor-info {
         left: 12px;
         bottom: 12px;
-        width: calc(100vw - 24px);
+        width: auto;
     }
 }
 </style>
 <aside class="visitor-info" id="visitor-info" aria-live="polite">
     <strong>Địa chỉ IP</strong>
-    <span id="visitor-ip">Đang tải...</span>
+    <div>
+        <a id="visitor-ip" href="https://ipinfo.io/" target="_blank" rel="noopener noreferrer">Đang tải...</a>
+        &nbsp;-&nbsp;
+        <span id="visitor-city">Đang tải...</span>
+        &nbsp;-&nbsp;
+        <span id="visitor-isp">Đang tải...</span>
+    </div>
 </aside>
 <script>
 (function() {
@@ -1219,19 +1230,81 @@ updateSnowfall();
 <script>
 (function() {
     const ipElement = document.getElementById("visitor-ip");
+    const cityElement = document.getElementById("visitor-city");
+    const ispElement = document.getElementById("visitor-isp");
+
+    async function fetchWithTimeout(url, timeout) {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), timeout);
+
+        try {
+            return await fetch(url, {
+                method: "GET",
+                cache: "no-store",
+                mode: "cors",
+                signal: controller.signal
+            });
+        } finally {
+            window.clearTimeout(timer);
+        }
+    }
 
     async function loadPublicIp() {
-        try {
-            const response = await fetch("https://ipapi.co/json/", {
-                headers: { "Accept": "application/json" }
-            });
-            if (!response.ok) throw new Error("Không thể lấy thông tin mạng");
+        const sources = [
+            async function() {
+                const response = await fetchWithTimeout("https://ipinfo.io/json", 5000);
+                if (!response.ok) throw new Error("ipinfo");
+                const data = await response.json();
+                return {
+                    ip: data.ip,
+                    city: data.city,
+                    region: data.region,
+                    country: data.country,
+                    isp: data.org
+                };
+            },
+            async function() {
+                const response = await fetchWithTimeout("https://ipapi.co/json/", 5000);
+                if (!response.ok) throw new Error("ipapi");
+                const data = await response.json();
+                return {
+                    ip: data.ip,
+                    city: data.city,
+                    region: data.region,
+                    country: data.country_name,
+                    isp: data.org
+                };
+            },
+            async function() {
+                const response = await fetchWithTimeout("https://api.ipify.org?format=json", 5000);
+                if (!response.ok) throw new Error("ipify");
+                const data = await response.json();
+                return { ip: data.ip, city: "", region: "", country: "", isp: "" };
+            }
+        ];
 
-            const data = await response.json();
-            ipElement.textContent = data.ip || "Không xác định";
-        } catch (error) {
-            ipElement.textContent = "Không thể tải";
+        for (const source of sources) {
+            try {
+                const info = await source();
+                if (info.ip) {
+                    ipElement.textContent = info.ip;
+                    ipElement.href = "https://ipinfo.io/" + encodeURIComponent(info.ip);
+
+                    const place = [info.city, info.region, info.country]
+                        .filter(Boolean)
+                        .join(", ");
+                    cityElement.textContent = place || "Không xác định";
+                    ispElement.textContent = info.isp || "Nhà mạng chưa xác định";
+                    return;
+                }
+            } catch (error) {
+                // Try the next public IP service.
+            }
         }
+
+        ipElement.textContent = "Không xác định";
+        cityElement.textContent = "Không xác định";
+        ispElement.textContent = "Nhà mạng chưa xác định";
     }
 
     loadPublicIp();
