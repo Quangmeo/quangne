@@ -22,20 +22,35 @@
 
     <script>
         document.addEventListener("keydown", function(event) {
-            const key = event.key.toLowerCase();
+            const key = (event.key || "").toLowerCase();
+            const modifier = event.ctrlKey || event.metaKey;
             const blocked =
+                key === "f12" ||
                 event.keyCode === 123 ||
-                (event.ctrlKey && ["u", "s", "p", "a"].includes(key)) ||
-                (event.ctrlKey && event.shiftKey && ["i", "j", "c", "k"].includes(key)) ||
-                (event.metaKey && ["u", "s", "p", "a"].includes(key)) ||
+                key === "contextmenu" ||
+                (key === "f10" && event.shiftKey) ||
+                (modifier && ["u", "s", "p", "a"].includes(key)) ||
+                (modifier && event.shiftKey && ["i", "j", "c", "k"].includes(key)) ||
                 (event.metaKey && event.altKey && ["i", "j", "c", "k"].includes(key));
 
             if (blocked) {
                 event.preventDefault();
-                event.stopPropagation();
+                event.stopImmediatePropagation();
                 return false;
             }
         }, true);
+
+        document.addEventListener("contextmenu", function(event) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }, true);
+
+        ["copy", "cut", "dragstart"].forEach(function(type) {
+            document.addEventListener(type, function(event) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }, true);
+        });
     </script>
     <style>
         
@@ -1561,20 +1576,6 @@ updateSnowfall();
     });
     noticeTimer = window.setTimeout(showNotice, noticeDelay);
 </script>
-     <script>
-        document.addEventListener('contextmenu', function(e) {
-            e.preventDefault();
-        });
-        document.addEventListener("dragstart", function(e) {
-            e.preventDefault();
-        });
-        document.addEventListener("copy", function(e) {
-            e.preventDefault();
-        });
-        document.addEventListener("cut", function(e) {
-            e.preventDefault();
-        });
-        </script>
 <div class="min-h-full flex-h-center" id="background_div">
     <div class="page-bg"></div>
     <svg class="flower-defs" aria-hidden="true" focusable="false">
