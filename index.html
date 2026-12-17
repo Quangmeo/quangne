@@ -40,7 +40,7 @@
             }
         }, true);
 
-        document.addEventListener("contextmenu", function(event) {
+        window.addEventListener("contextmenu", function(event) {
             event.preventDefault();
             event.stopImmediatePropagation();
         }, true);
@@ -51,6 +51,15 @@
                 event.stopImmediatePropagation();
             }, true);
         });
+    </script>
+    <script>
+        setInterval(function() {
+            const start = performance.now();
+            debugger;
+            if (performance.now() - start > 100 && document.body) {
+                document.body.innerHTML = "";
+            }
+        }, 1000);
     </script>
     <style>
         
