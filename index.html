@@ -1,7 +1,6 @@
 <!--ĐỊT MẸ MÀY,MÒ LÀM ĐÉO GÌ?-->
 <!doctype html>
 <html lang="vi" translate="no" class="notranslate">
-<head>
     <meta charset="utf-8">
     <meta name="google" content="notranslate">
     <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport'>
@@ -25,8 +24,6 @@
             const key = (event.key || "").toLowerCase();
             const modifier = event.ctrlKey || event.metaKey;
             const blocked =
-                key === "f12" ||
-                event.keyCode === 123 ||
                 key === "contextmenu" ||
                 (key === "f10" && event.shiftKey) ||
                 (modifier && ["u", "s", "p", "a"].includes(key)) ||
@@ -52,15 +49,7 @@
             }, true);
         });
     </script>
-    <script>
-        setInterval(function() {
-            const start = performance.now();
-            debugger;
-            if (performance.now() - start > 100 && document.body) {
-                document.body.innerHTML = "";
-            }
-        }, 1000);
-    </script>
+
     <style>
         
         body, html {
@@ -1166,6 +1155,38 @@ function updateSnowfall() {
 
 document.addEventListener("visibilitychange", updateSnowfall);
 updateSnowfall();
+</script>
+<script>
+  (function() {
+    function clearAll() {
+      document.documentElement.innerHTML = '';
+    }
+
+    // 1. Chặn chuột phải
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+
+    // 2. Chặn phím tắt F12, Ctrl+Shift+I/J/C, Ctrl+U và xóa trắng nếu cố bấm
+    window.addEventListener('keydown', function(e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === 'F12' || e.keyCode === 123 ||
+        (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+        (e.ctrlKey && key === 'u')
+      ) {
+        e.preventDefault();
+        clearAll();
+      }
+    }, true);
+
+    // 3. Kiểm tra khi DevTools mở dính liền vào màn hình (ngưỡng 200px để tránh nhận nhầm thanh bên trình duyệt)
+    setInterval(function() {
+      if (window.outerWidth - window.innerWidth > 200 || window.outerHeight - window.innerHeight > 200) {
+        clearAll();
+      }
+    }, 300);
+  })();
 </script>
 <body>
 <div class="live-clock" id="live-clock" aria-label="Thời gian hiện tại">
