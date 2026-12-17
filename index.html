@@ -1,10 +1,7 @@
 <!--ĐỊT MẸ MÀY,MÒ LÀM ĐÉO GÌ?-->
 <!doctype html>
-<html lang="vi" translate="no" class="notranslate" onclick="isclick = true">
+<html lang="vi" translate="no" class="notranslate">
 <head>
-    <script>
-        var isclick = false;
-    </script>
     <meta charset="utf-8">
     <meta name="google" content="notranslate">
     <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport'>
@@ -1157,6 +1154,11 @@ updateSnowfall();
     left: 24px;
     bottom: 24px;
     z-index: 10003;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    max-width: calc(100vw - 48px);
     width: auto;
     box-sizing: border-box;
     padding: 0;
@@ -1170,35 +1172,38 @@ updateSnowfall();
     text-shadow: 0 2px 8px rgba(0, 0, 0, .85);
 }
 .visitor-info strong {
-    display: block;
-    margin-bottom: 4px;
+    display: inline;
     font-size: 14px;
+}
+.visitor-info > div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 6px;
 }
 .visitor-info span {
     color: #eee;
 }
-.visitor-info a {
+.visitor-info .visitor-ip {
     color: #fff;
     font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    cursor: default;
 }
 @media (max-width: 480px) {
     .visitor-info {
         left: 12px;
         bottom: 12px;
+        max-width: calc(100vw - 24px);
         width: auto;
     }
 }
 </style>
 <aside class="visitor-info" id="visitor-info" aria-live="polite">
-    <strong>Địa chỉ IP</strong>
+    <strong>Địa chỉ truy cập</strong>
     <div>
-        <a id="visitor-ip" href="https://ipinfo.io/" target="_blank" rel="noopener noreferrer">Đang tải...</a>
-        &nbsp;-&nbsp;
+        <span class="visitor-ip" id="visitor-ip">Đang tải...</span>
         <span id="visitor-city">Đang tải...</span>
-        &nbsp;-&nbsp;
-        <span id="visitor-isp">Đang tải...</span>
+        <span>Nhiệt độ: <span id="visitor-temperature">Đang tải...</span></span>
     </div>
 </aside>
 <script>
@@ -1237,7 +1242,7 @@ updateSnowfall();
 (function() {
     const ipElement = document.getElementById("visitor-ip");
     const cityElement = document.getElementById("visitor-city");
-    const ispElement = document.getElementById("visitor-isp");
+    const temperatureElement = document.getElementById("visitor-temperature");
 
     async function fetchWithTimeout(url, timeout) {
         const controller = new AbortController();
@@ -1294,13 +1299,13 @@ updateSnowfall();
                 const info = await source();
                 if (info.ip) {
                     ipElement.textContent = info.ip;
-                    ipElement.href = "https://ipinfo.io/" + encodeURIComponent(info.ip);
 
-                    const place = [info.city, info.region, info.country]
-                        .filter(Boolean)
-                        .join(", ");
+                    const place = [...new Set(
+                        [info.city, info.region, info.country]
+                            .filter(Boolean)
+                            .map((value) => value.trim())
+                    )].join(", ");
                     cityElement.textContent = place || "Không xác định";
-                    ispElement.textContent = info.isp || "Nhà mạng chưa xác định";
                     return;
                 }
             } catch (error) {
@@ -1310,10 +1315,29 @@ updateSnowfall();
 
         ipElement.textContent = "Không xác định";
         cityElement.textContent = "Không xác định";
-        ispElement.textContent = "Nhà mạng chưa xác định";
+    }
+
+    async function loadTemperature() {
+        try {
+            const response = await fetchWithTimeout(
+                "https://api.open-meteo.com/v1/forecast?latitude=21.0278&longitude=105.8342&current=temperature_2m&timezone=Asia%2FHo_Chi_Minh",
+                5000
+            );
+            if (!response.ok) throw new Error("open-meteo");
+
+            const data = await response.json();
+            const temperature = data.current && data.current.temperature_2m;
+            temperatureElement.textContent = Number.isFinite(temperature)
+                ? `${Math.round(temperature)}°C`
+                : "Nhiệt độ chưa xác định";
+        } catch (error) {
+            temperatureElement.textContent = "Nhiệt độ chưa xác định";
+        }
     }
 
     loadPublicIp();
+    loadTemperature();
+    window.setInterval(loadTemperature, 10 * 60 * 1000);
 })();
 </script>
 <style>
@@ -1471,11 +1495,12 @@ updateSnowfall();
 <script>
     const noticeBackdrop = document.getElementById("notice-backdrop");
     const noticeButton = document.getElementById("notice-button");
-    const noticeDelay = 15000;
+    const noticeDelay = 18000;
     let noticeTimer;
     let noticeCloseTimer;
     let noticeShown = false;
     let noticeClosing = false;
+    let noticeCancelled = false;
 
     function closeNotice() {
         if (noticeBackdrop.hidden || noticeClosing) {
@@ -1514,25 +1539,27 @@ updateSnowfall();
         });
     }
 
-    function resetNoticeTimer() {
-        if (noticeShown) {
+    function cancelNoticeOnLinkClick() {
+        if (noticeShown || noticeCancelled) {
             return;
         }
 
+        noticeCancelled = true;
         window.clearTimeout(noticeTimer);
-        noticeTimer = window.setTimeout(showNotice, noticeDelay);
     }
 
     noticeButton.addEventListener("click", closeNotice);
+    document.addEventListener("click", function(event) {
+        if (event.target instanceof Element && event.target.closest("a[href]")) {
+            cancelNoticeOnLinkClick();
+        }
+    }, true);
     document.addEventListener("keydown", function(event) {
         if (event.key === "Escape" && !noticeBackdrop.hidden) {
             closeNotice();
         }
     });
-    document.addEventListener("pointerdown", resetNoticeTimer, true);
-    document.addEventListener("keydown", resetNoticeTimer, true);
-    document.addEventListener("scroll", resetNoticeTimer, { capture: true, passive: true });
-    resetNoticeTimer();
+    noticeTimer = window.setTimeout(showNotice, noticeDelay);
 </script>
      <script>
         document.addEventListener('contextmenu', function(e) {
@@ -1605,7 +1632,7 @@ updateSnowfall();
         </div>
         <div class="flex-both-center flex-wrap mt-24">
             <div class="page-social-class relative social-telegram">
-                <a class="social-icon-anchor" href="https://t.me/quangmiu" rel="noopener nofollow" target="_blank"></a>
+                <a class="social-icon-anchor" href="https://t.me/chanbodei" rel="noopener nofollow" target="_blank"></a>
                 <svg class="social-icon-fill" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="3 5.98 43.97 39.99"><path d="M 44.376953 5.9863281 C 43.889905 6.0076957 43.415817 6.1432497 42.988281 6.3144531 C 42.565113 6.4845113 40.128883 7.5243408 36.53125 9.0625 C 32.933617 10.600659 28.256963 12.603668 23.621094 14.589844 C 14.349356 18.562196 5.2382813 22.470703 5.2382812 22.470703 L 5.3046875 22.445312 C 5.3046875 22.445312 4.7547875 22.629122 4.1972656 23.017578 C 3.9185047 23.211806 3.6186028 23.462555 3.3730469 23.828125 C 3.127491 24.193695 2.9479735 24.711788 3.015625 25.259766 C 3.2532479 27.184511 5.2480469 27.730469 5.2480469 27.730469 L 5.2558594 27.734375 L 14.158203 30.78125 C 14.385177 31.538434 16.858319 39.792923 17.402344 41.541016 C 17.702797 42.507484 17.984013 43.064995 18.277344 43.445312 C 18.424133 43.635633 18.577962 43.782915 18.748047 43.890625 C 18.815627 43.933415 18.8867 43.965525 18.957031 43.994141 C 18.958531 43.994806 18.959437 43.99348 18.960938 43.994141 C 18.969579 43.997952 18.977708 43.998295 18.986328 44.001953 L 18.962891 43.996094 C 18.979231 44.002694 18.995359 44.013801 19.011719 44.019531 C 19.043456 44.030655 19.062905 44.030268 19.103516 44.039062 C 20.123059 44.395042 20.966797 43.734375 20.966797 43.734375 L 21.001953 43.707031 L 26.470703 38.634766 L 35.345703 45.554688 L 35.457031 45.605469 C 37.010484 46.295216 38.415349 45.910403 39.193359 45.277344 C 39.97137 44.644284 40.277344 43.828125 40.277344 43.828125 L 40.310547 43.742188 L 46.832031 9.7519531 C 46.998903 8.9915162 47.022612 8.334202 46.865234 7.7402344 C 46.707857 7.1462668 46.325492 6.6299361 45.845703 6.34375 C 45.365914 6.0575639 44.864001 5.9649605 44.376953 5.9863281 z M 44.429688 8.0195312 C 44.627491 8.0103707 44.774102 8.032983 44.820312 8.0605469 C 44.866523 8.0881109 44.887272 8.0844829 44.931641 8.2519531 C 44.976011 8.419423 45.000036 8.7721605 44.878906 9.3242188 L 44.875 9.3359375 L 38.390625 43.128906 C 38.375275 43.162926 38.240151 43.475531 37.931641 43.726562 C 37.616914 43.982653 37.266874 44.182554 36.337891 43.792969 L 26.632812 36.224609 L 26.359375 36.009766 L 26.353516 36.015625 L 23.451172 33.837891 L 39.761719 14.648438 A 1.0001 1.0001 0 0 0 38.974609 13 A 1.0001 1.0001 0 0 0 38.445312 13.167969 L 14.84375 28.902344 L 5.9277344 25.849609 C 5.9277344 25.849609 5.0423771 25.356927 5 25.013672 C 4.99765 24.994652 4.9871961 25.011869 5.0332031 24.943359 C 5.0792101 24.874869 5.1948546 24.759225 5.3398438 24.658203 C 5.6298218 24.456159 5.9609375 24.333984 5.9609375 24.333984 L 5.9941406 24.322266 L 6.0273438 24.308594 C 6.0273438 24.308594 15.138894 20.399882 24.410156 16.427734 C 29.045787 14.44166 33.721617 12.440122 37.318359 10.902344 C 40.914175 9.3649615 43.512419 8.2583658 43.732422 8.1699219 C 43.982886 8.0696253 44.231884 8.0286918 44.429688 8.0195312 z M 33.613281 18.792969 L 21.244141 33.345703 L 21.238281 33.351562 A 1.0001 1.0001 0 0 0 21.183594 33.423828 A 1.0001 1.0001 0 0 0 21.128906 33.507812 A 1.0001 1.0001 0 0 0 20.998047 33.892578 A 1.0001 1.0001 0 0 0 20.998047 33.900391 L 19.386719 41.146484 C 19.35993 41.068197 19.341173 41.039555 19.3125 40.947266 L 19.3125 40.945312 C 18.800713 39.30085 16.467362 31.5161 16.144531 30.439453 L 33.613281 18.792969 z M 22.640625 35.730469 L 24.863281 37.398438 L 21.597656 40.425781 L 22.640625 35.730469 z"/></svg>
             </div>
                         <div class="page-social-class relative social-gmail">
@@ -1668,7 +1695,7 @@ updateSnowfall();
             </div>
             <div class="page-item-wrap relative">
                 <div class="page-item flex-both-center absolute"></div>
-                <a class="page-item-each py-10 flex-both-center" href="https://t.me/quangmiu" rel="noopener nofollow">
+                <a class="page-item-each py-10 flex-both-center" href="https://t.me/chanbodei" rel="noopener nofollow">
                     <span class="item-title-full text-center">Telegram</span>
                 </a>
             </div>
